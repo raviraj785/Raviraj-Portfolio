@@ -1,398 +1,876 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Raviraj Kumar Singh - Java, DSA and Full Stack Developer">
-    <title>Raviraj Kumar Singh | Portfolio</title>
+    <meta name="description" content="Raviraj Kumar Singh — Java Full Stack Developer, Spring Boot, React.js, REST APIs, and Data Structures & Algorithms.">
+    <meta name="theme-color" content="#07090e">
+    <title>Raviraj Kumar Singh | Java Full Stack Developer</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237c6cff'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0e17'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='url(%23g)'%3ER%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+    <!-- Ambient Background & Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
-    <!-- Navbar -->
-    <header>
-        <div class="container nav">
-            <a href="#home" class="logo">Raviraj</a>
+    <!-- Header / Floating Navbar -->
+    <header class="site-header" id="siteHeader">
+        <div class="container nav-inner">
+            <a href="#home" class="brand" aria-label="Raviraj Kumar Singh Home">
+                <span class="brand-mark">R</span>
+                <span class="brand-text">Raviraj<span class="brand-dot">.</span></span>
+            </a>
 
-            <button class="menu-btn">☰</button>
-
-            <nav>
-                <a href="#about">About</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="#experience">Experience</a>
-                <a href="#contact">Contact</a>
+            <nav class="nav-links" id="navMenu" aria-label="Primary Navigation">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#dsa" class="nav-link">DSA &amp; Awards</a>
+                <a href="#contact" class="nav-link">Contact</a>
             </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Switch theme">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <a href="Raviraj-Kumar-Singh-Resume.pdf" class="btn btn-sm btn-outline nav-resume-btn" download>
+                    <span>Resume</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                </a>
+
+                <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
     </header>
 
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content reveal">
+                    <div class="status-pill">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>Open to Java Developer &amp; SWE Roles · B.Tech '27</span>
+                    </div>
 
-    <!-- Home -->
-    <section id="home" class="hero">
-        <div class="container hero-content">
+                    <h1 class="hero-title">
+                        Hi, I'm <span class="gradient-text">Raviraj Kumar Singh</span>
+                    </h1>
 
-            <div class="hero-text">
-                <p class="small-title">HELLO, I'M</p>
+                    <div class="hero-role" aria-live="polite">
+                        <span class="role-prefix">&gt;_</span>
+                        <span id="typedRole" class="typed-role">Java Full Stack Developer</span>
+                        <span class="cursor" aria-hidden="true">|</span>
+                    </div>
 
-                <h1>Raviraj Kumar Singh</h1>
+                    <p class="hero-description">
+                        Computer Science undergraduate building scalable REST APIs with
+                        <strong>Java &amp; Spring Boot</strong>, full-stack web apps with
+                        <strong>React.js &amp; Node.js</strong>, and sharpening problem-solving with
+                        <strong>100+ LeetCode challenges</strong>.
+                    </p>
 
-                <h2>Java & DSA Learner <br>and Full Stack Developer</h2>
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn-primary">
+                            <span>View Projects</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
 
-                <p>
-                    I am a Computer Science student who enjoys solving problems,
-                    learning DSA and building practical web applications.
-                </p>
+                        <a href="Raviraj-Kumar-Singh-Resume.pdf" class="btn btn-outline" download>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="12" y1="18" x2="12" y2="12"></line>
+                                <polyline points="9 15 12 18 15 15"></polyline>
+                            </svg>
+                            <span>Download Resume</span>
+                        </a>
 
-                <div class="buttons">
-                    <a href="#projects" class="btn">View Projects</a>
-                    <a href="Raviraj-Kumar-Singh-Resume.pdf" class="btn outline" download>
-                        Download Resume
-                    </a>
+                        <button type="button" class="btn btn-ghost copy-email-btn" data-email="ravirajspringdev@gmail.com">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>Copy Email</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-socials">
+                        <a href="https://github.com/raviraj785" target="_blank" rel="noopener noreferrer" class="social-chip">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                            </svg>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/raviraj-kumar-singh-4014a6281/" target="_blank" rel="noopener noreferrer" class="social-chip">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                            </svg>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://leetcode.com/u/raviraj_rr7/" target="_blank" rel="noopener noreferrer" class="social-chip">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/>
+                            </svg>
+                            <span>LeetCode</span>
+                        </a>
+                    </div>
                 </div>
 
-                <div class="social-links">
-                    <a href="https://github.com/raviraj785" target="_blank">GitHub</a>
-                    <a href="https://www.linkedin.com/in/raviraj-kumar-singh-4014a6281/" target="_blank">LinkedIn</a>
-                    <a href="https://leetcode.com/u/raviraj_rr7/" target="_blank">LeetCode</a>
-                </div>
-            </div>
+                <!-- Interactive Code / Terminal Showcase -->
+                <div class="hero-visual reveal">
+                    <div class="code-window spotlight-card">
+                        <div class="code-header">
+                            <div class="window-dots" aria-hidden="true">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
 
-            <div class="code-box">
-                <div class="dots">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
+                            <div class="code-tabs" role="tablist" aria-label="Developer profile snippets">
+                                <button type="button" class="code-tab active" role="tab" aria-selected="true" data-tab="java">Raviraj.java</button>
+                                <button type="button" class="code-tab" role="tab" aria-selected="false" data-tab="stack">stack.json</button>
+                                <button type="button" class="code-tab" role="tab" aria-selected="false" data-tab="cli">status.sh</button>
+                            </div>
 
-                <pre><code>public class Raviraj {
+                            <button type="button" class="code-copy-btn" id="copyCodeBtn" aria-label="Copy code snippet" title="Copy snippet">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
 
-    String role = "Developer";
-    String language = "Java";
+                        <div class="code-body">
+                            <pre class="code-panel active" id="panel-java"><code><span class="tok-kw">@RestController</span>
+<span class="tok-kw">public class</span> <span class="tok-cls">Raviraj</span> {
 
-    void keepLearning() {
-        solveProblems();
-        buildProjects();
-        improveEveryDay();
+    <span class="tok-type">String</span> role = <span class="tok-str">"Java Full Stack Developer"</span>;
+    <span class="tok-type">String</span>[] core = { <span class="tok-str">"Spring Boot"</span>, <span class="tok-str">"React.js"</span>, <span class="tok-str">"DSA"</span> };
+    <span class="tok-type">int</span> leetCodeSolved = <span class="tok-num">100</span>; <span class="tok-cmt">// &amp; counting</span>
+
+    <span class="tok-kw">public</span> <span class="tok-type">void</span> <span class="tok-fn">buildImpact</span>() {
+        <span class="tok-fn">designCleanAPIs</span>();
+        <span class="tok-fn">solveProblemsDaily</span>();
+        <span class="tok-fn">exploreMicroservicesAndSpringAI</span>();
     }
 }</code></pre>
+
+                            <pre class="code-panel" id="panel-stack"><code>{
+  <span class="tok-str">"backend"</span>: [<span class="tok-str">"Java"</span>, <span class="tok-str">"Spring Boot"</span>, <span class="tok-str">"Spring Security"</span>, <span class="tok-str">"JPA/Hibernate"</span>, <span class="tok-str">"Node.js"</span>],
+  <span class="tok-str">"frontend"</span>: [<span class="tok-str">"React.js"</span>, <span class="tok-str">"JavaScript"</span>, <span class="tok-str">"HTML5"</span>, <span class="tok-str">"CSS3"</span>],
+  <span class="tok-str">"databases"</span>: [<span class="tok-str">"SQL"</span>, <span class="tok-str">"MongoDB Atlas"</span>],
+  <span class="tok-str">"learning"</span>: [<span class="tok-str">"Microservices"</span>, <span class="tok-str">"Spring AI"</span>],
+  <span class="tok-str">"location"</span>: <span class="tok-str">"Bihar, India"</span>
+}</code></pre>
+
+                            <pre class="code-panel" id="panel-cli"><code><span class="tok-cmt">$ ./check-profile --developer raviraj</span>
+<span class="tok-fn">✔ Education:</span> B.Tech CSE (2023–2027) · CGPA 7.36
+<span class="tok-fn">✔ Internships:</span> InternPe (Web Dev) &amp; Edulogy (AI/ML)
+<span class="tok-fn">✔ Highlight:</span> 1st Runner-Up @ IIT Patna DRONE-X '24
+<span class="tok-fn">✔ LeetCode:</span> 100+ problems solved (Java &amp; C++)
+<span class="tok-kw">→ Ready to ship clean, reliable software.</span></code></pre>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-        </div>
-    </section>
-
-
-    <!-- About -->
-    <section id="about" class="section">
-        <div class="container">
-
-            <div class="section-title">
-                <span>01</span>
-                <h2>About Me</h2>
+            <!-- Quick Metrics Strip -->
+            <div class="container metrics-strip reveal">
+                <div class="metric-item">
+                    <span class="metric-value">100+</span>
+                    <span class="metric-label">LeetCode Solved</span>
+                </div>
+                <div class="metric-divider" aria-hidden="true"></div>
+                <div class="metric-item">
+                    <span class="metric-value">2</span>
+                    <span class="metric-label">Tech Internships</span>
+                </div>
+                <div class="metric-divider" aria-hidden="true"></div>
+                <div class="metric-item">
+                    <span class="metric-value">7.36</span>
+                    <span class="metric-label">B.Tech CGPA (5th Sem)</span>
+                </div>
+                <div class="metric-divider" aria-hidden="true"></div>
+                <div class="metric-item">
+                    <span class="metric-value">IIT Patna</span>
+                    <span class="metric-label">DRONE-X 1st Runner-Up</span>
+                </div>
             </div>
+        </section>
 
-            <div class="about">
-                <div>
+        <!-- About & Education -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">01 / ABOUT ME</span>
+                    <h2>Engineering software from first principles.</h2>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-narrative glass-card spotlight-card reveal">
+                        <p class="lead-text">
+                            I'm a Computer Science &amp; Engineering undergraduate (2023–2027) at
+                            <strong>Supaul College of Engineering, Bihar</strong> (Bihar Engineering University, Patna),
+                            focused on building robust backend systems and full-stack applications.
+                        </p>
+                        <p>
+                            My core expertise centers on <strong>Java, Spring Boot, Spring Data JPA, Hibernate, and Spring Security (JWT)</strong>,
+                            complemented by practical full-stack projects using <strong>React.js, Node.js, Express.js, SQL, and MongoDB</strong>.
+                        </p>
+                        <p>
+                            Beyond web engineering, I actively strengthen my algorithmic thinking through Data Structures &amp; Algorithms
+                            in Java and C++, while currently exploring <strong>Microservices</strong> and <strong>Spring AI</strong>.
+                        </p>
+
+                        <div class="about-highlights">
+                            <span class="highlight-pill">Clean REST Architecture</span>
+                            <span class="highlight-pill">OOP &amp; System Design</span>
+                            <span class="highlight-pill">Continuous Builder</span>
+                        </div>
+                    </div>
+
+                    <div class="about-side">
+                        <div class="edu-card glass-card spotlight-card reveal">
+                            <div class="card-badge">EDUCATION</div>
+                            <h3>B.Tech in Computer Science &amp; Engineering</h3>
+                            <p class="edu-school">Supaul College of Engineering, Bihar</p>
+                            <p class="edu-uni">Bihar Engineering University, Patna</p>
+
+                            <div class="edu-meta">
+                                <div>
+                                    <span class="meta-label">Duration</span>
+                                    <span class="meta-val">2023 – May 2027</span>
+                                </div>
+                                <div>
+                                    <span class="meta-label">CGPA</span>
+                                    <span class="meta-val accent">7.36 / 10 <small>(5th Sem)</small></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="focus-card glass-card spotlight-card reveal">
+                            <div class="card-badge cyan">CURRENTLY EXPLORING</div>
+                            <p>Microservices Architecture, Spring AI, and scalable full-stack deployment patterns.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills -->
+        <section id="skills" class="section section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">02 / TECHNICAL ARSENAL</span>
+                    <h2>Tools &amp; technologies I build with.</h2>
+                </div>
+
+                <div class="filter-bar reveal" role="tablist" aria-label="Filter skills by category">
+                    <button type="button" class="filter-pill active" data-skill-filter="all">All Stack</button>
+                    <button type="button" class="filter-pill" data-skill-filter="backend">Java &amp; Backend</button>
+                    <button type="button" class="filter-pill" data-skill-filter="frontend">Frontend</button>
+                    <button type="button" class="filter-pill" data-skill-filter="data">Databases &amp; Tools</button>
+                    <button type="button" class="filter-pill" data-skill-filter="core">Core CS &amp; ML</button>
+                </div>
+
+                <div class="skills-grid" id="skillsGrid">
+                    <article class="skill-card glass-card spotlight-card reveal" data-skill-cat="backend">
+                        <div class="skill-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="3" width="20" height="7" rx="2"></rect>
+                                <rect x="2" y="14" width="20" height="7" rx="2"></rect>
+                                <line x1="6" y1="6.5" x2="6.01" y2="6.5"></line>
+                                <line x1="6" y1="17.5" x2="6.01" y2="17.5"></line>
+                            </svg>
+                        </div>
+                        <h3>Java &amp; Backend</h3>
+                        <p class="skill-desc">Production-oriented REST APIs, authentication, and ORM data layers.</p>
+                        <div class="tag-cloud">
+                            <span class="tech-tag">Core Java</span>
+                            <span class="tech-tag">Spring Boot</span>
+                            <span class="tech-tag">Spring Security (JWT)</span>
+                            <span class="tech-tag">Spring Data JPA</span>
+                            <span class="tech-tag">Hibernate</span>
+                            <span class="tech-tag">JDBC</span>
+                            <span class="tech-tag">Java 8 Streams</span>
+                            <span class="tech-tag">Multithreading</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">Express.js</span>
+                            <span class="tech-tag">REST APIs</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card glass-card spotlight-card reveal" data-skill-cat="backend">
+                        <div class="skill-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Programming Languages</h3>
+                        <p class="skill-desc">Strong multi-paradigm foundation across OOP, systems, and web.</p>
+                        <div class="tag-cloud">
+                            <span class="tech-tag">Java</span>
+                            <span class="tech-tag">C</span>
+                            <span class="tech-tag">C++</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">SQL</span>
+                            <span class="tech-tag">Python</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card glass-card spotlight-card reveal" data-skill-cat="frontend">
+                        <div class="skill-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                <line x1="3" y1="9" x2="21" y2="9"></line>
+                                <line x1="9" y1="21" x2="9" y2="9"></line>
+                            </svg>
+                        </div>
+                        <h3>Frontend Engineering</h3>
+                        <p class="skill-desc">Responsive interfaces, component architecture, and interactive UI state.</p>
+                        <div class="tag-cloud">
+                            <span class="tech-tag">React.js</span>
+                            <span class="tech-tag">JavaScript (ES6+)</span>
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">Responsive Design</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card glass-card spotlight-card reveal" data-skill-cat="data">
+                        <div class="skill-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                            </svg>
+                        </div>
+                        <h3>Databases &amp; Cloud</h3>
+                        <p class="skill-desc">Relational schemas and cloud-hosted NoSQL document stores.</p>
+                        <div class="tag-cloud">
+                            <span class="tech-tag">SQL</span>
+                            <span class="tech-tag">MongoDB</span>
+                            <span class="tech-tag">MongoDB Atlas</span>
+                            <span class="tech-tag">Vercel</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card glass-card spotlight-card reveal" data-skill-cat="data">
+                        <div class="skill-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                            </svg>
+                        </div>
+                        <h3>Developer Workflow</h3>
+                        <p class="skill-desc">Version control, build tooling, and collaborative development workflows.</p>
+                        <div class="tag-cloud">
+                            <span class="tech-tag">Git</span>
+                            <span class="tech-tag">GitHub</span>
+                            <span class="tech-tag">Maven</span>
+                            <span class="tech-tag">VS Code</span>
+                            <span class="tech-tag">Microservices (learning)</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card glass-card spotlight-card reveal" data-skill-cat="core">
+                        <div class="skill-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"></path>
+                            </svg>
+                        </div>
+                        <h3>Core CS &amp; Machine Learning</h3>
+                        <p class="skill-desc">Computer science fundamentals paired with applied Python ML tooling.</p>
+                        <div class="tag-cloud">
+                            <span class="tech-tag">DSA</span>
+                            <span class="tech-tag">OOP</span>
+                            <span class="tech-tag">DBMS</span>
+                            <span class="tech-tag">OS</span>
+                            <span class="tech-tag">Computer Networks</span>
+                            <span class="tech-tag">System Design</span>
+                            <span class="tech-tag">Pandas</span>
+                            <span class="tech-tag">NumPy</span>
+                            <span class="tech-tag">Scikit-learn</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects -->
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">03 / SELECTED WORK</span>
+                    <h2>Projects built to solve real problems.</h2>
+                </div>
+
+                <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by type">
+                    <button type="button" class="filter-pill active" data-project-filter="all">All Projects (4)</button>
+                    <button type="button" class="filter-pill" data-project-filter="fullstack">Full Stack</button>
+                    <button type="button" class="filter-pill" data-project-filter="java">Java &amp; OOP</button>
+                    <button type="button" class="filter-pill" data-project-filter="frontend">Frontend &amp; AI</button>
+                </div>
+
+                <div class="projects-grid" id="projectsGrid">
+                    <!-- Project 1: FinTrack -->
+                    <article class="project-card featured glass-card spotlight-card reveal" data-project-cat="fullstack">
+                        <div class="project-banner banner-fintrack">
+                            <div class="banner-overlay">
+                                <span class="project-badge">FEATURED FULL STACK</span>
+                                <div class="mini-ui-preview">
+                                    <div class="mini-bar"><span style="width: 72%"></span></div>
+                                    <div class="mini-bar"><span style="width: 48%"></span></div>
+                                    <div class="mini-bar"><span style="width: 85%"></span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-body">
+                            <div class="project-top">
+                                <h3>FinTrack — Personal Finance Platform</h3>
+                                <span class="project-status live">Live on Vercel</span>
+                            </div>
+
+                            <p class="project-summary">
+                                Full-stack personal finance management platform to track income, expenses,
+                                transactions, and budgets with strict user data isolation.
+                            </p>
+
+                            <ul class="project-highlights">
+                                <li>Implemented JWT authentication &amp; bcrypt password hashing.</li>
+                                <li>Secured REST APIs with full CRUD, search, filter, and sort.</li>
+                                <li>Deployed on Vercel backed by MongoDB Atlas.</li>
+                            </ul>
+
+                            <div class="tag-cloud">
+                                <span class="tech-tag">React.js</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">Express.js</span>
+                                <span class="tech-tag">MongoDB</span>
+                                <span class="tech-tag">JWT</span>
+                            </div>
+
+                            <div class="project-actions">
+                                <a href="https://fin-track-one-mu.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                                    <span>Live Demo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                </a>
+                                <a href="https://github.com/raviraj785/FinTrack" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                                    <span>Source Code</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Hospital Management System -->
+                    <article class="project-card glass-card spotlight-card reveal" data-project-cat="java">
+                        <div class="project-banner banner-java">
+                            <div class="banner-overlay">
+                                <span class="project-badge">CORE JAVA &amp; OOP</span>
+                                <div class="mini-code-preview">
+                                    <code>class Patient extends Person</code>
+                                    <code>ArrayList&lt;Appointment&gt;</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-body">
+                            <div class="project-top">
+                                <h3>Hospital Management System</h3>
+                                <span class="project-status">Console App</span>
+                            </div>
+
+                            <p class="project-summary">
+                                Java console application for managing patients, doctors, and appointment
+                                scheduling with clean object-oriented architecture.
+                            </p>
+
+                            <ul class="project-highlights">
+                                <li>Automatic ID generation and conflict-aware scheduling.</li>
+                                <li>Applied encapsulation, constructors, static members &amp; method overriding.</li>
+                                <li>Structured in-memory record handling via Java Collections (<code>ArrayList</code>).</li>
+                            </ul>
+
+                            <div class="tag-cloud">
+                                <span class="tech-tag">Java</span>
+                                <span class="tech-tag">OOP</span>
+                                <span class="tech-tag">Collections</span>
+                                <span class="tech-tag">ArrayList</span>
+                            </div>
+
+                            <div class="project-actions">
+                                <a href="https://github.com/raviraj785/Hospital-Management-System-Java" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                                    <span>View on GitHub</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Connect Four with AI -->
+                    <article class="project-card glass-card spotlight-card reveal" data-project-cat="frontend">
+                        <div class="project-banner banner-ai">
+                            <div class="banner-overlay">
+                                <span class="project-badge">ALGORITHMS &amp; GAME AI</span>
+                                <div class="mini-board-preview" aria-hidden="true">
+                                    <span class="disc p1"></span><span class="disc"></span><span class="disc p2"></span><span class="disc"></span>
+                                    <span class="disc p2"></span><span class="disc p1"></span><span class="disc p2"></span><span class="disc p1"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-body">
+                            <div class="project-top">
+                                <h3>Connect Four with AI</h3>
+                                <span class="project-status live">Playable Demo</span>
+                            </div>
+
+                            <p class="project-summary">
+                                Browser-based Connect Four game featuring an intelligent AI opponent
+                                driven by game-tree decision logic and win detection.
+                            </p>
+
+                            <ul class="project-highlights">
+                                <li>AI opponent decision-making using game-tree search heuristics.</li>
+                                <li>Real-time horizontal, vertical, and diagonal win detection.</li>
+                                <li>Smooth turn management and responsive board interaction.</li>
+                            </ul>
+
+                            <div class="tag-cloud">
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">Game-Tree AI</span>
+                                <span class="tech-tag">HTML5</span>
+                                <span class="tech-tag">CSS3</span>
+                            </div>
+
+                            <div class="project-actions">
+                                <a href="https://raviraj785.github.io/connect-four-ai/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                                    <span>Play Live</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                </a>
+                                <a href="https://github.com/raviraj785/connect-four-ai" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                                    <span>Source Code</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: E-Commerce Website -->
+                    <article class="project-card glass-card spotlight-card reveal" data-project-cat="frontend">
+                        <div class="project-banner banner-ecom">
+                            <div class="banner-overlay">
+                                <span class="project-badge">RESPONSIVE FRONTEND</span>
+                                <div class="mini-ui-preview">
+                                    <div class="mini-grid-cards">
+                                        <span></span><span></span><span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-body">
+                            <div class="project-top">
+                                <h3>E-Commerce Website</h3>
+                                <span class="project-status live">Live Preview</span>
+                            </div>
+
+                            <p class="project-summary">
+                                Multi-page responsive storefront built with structured product catalogs,
+                                reusable UI layout blocks, and clean navigation.
+                            </p>
+
+                            <ul class="project-highlights">
+                                <li>Multi-page layout with structured product grids &amp; categories.</li>
+                                <li>Reusable UI components built in vanilla HTML, CSS, and JS.</li>
+                                <li>Responsive across mobile, tablet, and desktop breakpoints.</li>
+                            </ul>
+
+                            <div class="tag-cloud">
+                                <span class="tech-tag">HTML5</span>
+                                <span class="tech-tag">CSS3</span>
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">Responsive UI</span>
+                            </div>
+
+                            <div class="project-actions">
+                                <a href="https://raviraj785.github.io/e-commerce-website/#home" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                                    <span>Live Demo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                </a>
+                                <a href="https://github.com/raviraj785/e-commerce-website" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                                    <span>Source Code</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Timeline -->
+        <section id="experience" class="section section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">04 / EXPERIENCE</span>
+                    <h2>Hands-on internship journey.</h2>
+                </div>
+
+                <div class="timeline">
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-card glass-card spotlight-card">
+                            <div class="timeline-head">
+                                <div>
+                                    <span class="timeline-meta">4 WEEKS · REMOTE</span>
+                                    <h3>Web Development Intern</h3>
+                                    <p class="timeline-company">InternPe</p>
+                                </div>
+                                <span class="timeline-pill">Frontend</span>
+                            </div>
+
+                            <p class="timeline-desc">
+                                Built multiple responsive frontend web applications including interactive games
+                                and productivity utilities using core web technologies.
+                            </p>
+
+                            <ul class="timeline-bullets">
+                                <li>Developed 4+ responsive frontend web applications using HTML, CSS, and JavaScript.</li>
+                                <li>Structured and iterated on hands-on builds, improving code modularity and organization.</li>
+                                <li>Documented and showcased completed builds professionally on GitHub.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-card glass-card spotlight-card">
+                            <div class="timeline-head">
+                                <div>
+                                    <span class="timeline-meta">AI &amp; ML INTERNSHIP · REMOTE</span>
+                                    <h3>AI/ML Intern</h3>
+                                    <p class="timeline-company">Edulogy</p>
+                                </div>
+                                <span class="timeline-pill cyan">Machine Learning</span>
+                            </div>
+
+                            <p class="timeline-desc">
+                                Explored foundational machine learning pipelines in Python from dataset cleaning
+                                through model training and evaluation.
+                            </p>
+
+                            <ul class="timeline-bullets">
+                                <li>Built beginner-level ML models in Python covering preprocessing, training, and evaluation.</li>
+                                <li>Applied Pandas, NumPy, and Scikit-learn to clean datasets and create prediction models.</li>
+                                <li>Experimented with classification and prediction workflows such as spam and performance modeling.</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- DSA Journey, Achievements & Certifications -->
+        <section id="dsa" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">05 / DSA, ACHIEVEMENTS &amp; CREDENTIALS</span>
+                    <h2>Problem solving &amp; milestones.</h2>
+                </div>
+
+                <div class="dsa-bento">
+                    <!-- LeetCode & DSA Card -->
+                    <div class="dsa-card glass-card spotlight-card reveal">
+                        <div class="dsa-head">
+                            <div>
+                                <span class="card-badge">ALGORITHMIC PRACTICE</span>
+                                <h3>100+ LeetCode Problems Solved</h3>
+                            </div>
+                            <span class="dsa-lang-badge">Java &amp; C++</span>
+                        </div>
+
+                        <p>
+                            Consistently strengthening data structures and algorithmic thinking across core
+                            interview patterns and documenting solutions cleanly in public repositories.
+                        </p>
+
+                        <div class="topic-pills">
+                            <span>Arrays</span>
+                            <span>Strings</span>
+                            <span>Recursion</span>
+                            <span>Sorting &amp; Searching</span>
+                            <span>Linked Lists</span>
+                            <span>Stack &amp; Queue</span>
+                            <span>Hashing</span>
+                            <span>Trees</span>
+                            <span>Backtracking</span>
+                            <span>Dynamic Programming</span>
+                        </div>
+
+                        <div class="dsa-links">
+                            <a href="https://leetcode.com/u/raviraj_rr7/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                                <span>LeetCode Profile</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </a>
+                            <a href="https://github.com/raviraj785/Java-Dsa" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                                <span>Java DSA Repo</span>
+                            </a>
+                            <a href="https://github.com/raviraj785/LeetCode-Journey" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                                <span>LeetCode Journey Repo</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Achievements & Certifications Column -->
+                    <div class="awards-col">
+                        <div class="award-card glass-card spotlight-card reveal">
+                            <div class="award-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                                    <path d="M4 22h16"></path>
+                                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="card-badge amber">COMPETITION · 2024</span>
+                                <h3>1st Runner-Up — DRONE-X, IIT Patna</h3>
+                                <p>Secured 1st Runner-Up position in the Drone Assembly Challenge at DRONE-X Competition, IIT Patna.</p>
+                            </div>
+                        </div>
+
+                        <div class="certs-card glass-card spotlight-card reveal">
+                            <span class="card-badge cyan">CERTIFICATIONS</span>
+                            <ul class="cert-list">
+                                <li>
+                                    <span class="cert-issuer">Cisco</span>
+                                    <span class="cert-name">Advanced Programming in C &amp; Programming Essentials in C</span>
+                                </li>
+                                <li>
+                                    <span class="cert-issuer">Cisco</span>
+                                    <span class="cert-name">Introduction to Cybersecurity</span>
+                                </li>
+                                <li>
+                                    <span class="cert-issuer">NPTEL</span>
+                                    <span class="cert-name">Internet of Things (IoT)</span>
+                                </li>
+                                <li>
+                                    <span class="cert-issuer">NPTEL</span>
+                                    <span class="cert-name">Soft Skill Development</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section section-alt">
+            <div class="container">
+                <div class="contact-box glass-card spotlight-card reveal">
+                    <span class="section-tag">06 / GET IN TOUCH</span>
+                    <h2>Let's build something great together.</h2>
                     <p>
-                        I'm currently pursuing B.Tech in Computer Science &
-                        Engineering from Supaul College of Engineering, Bihar.
+                        I'm actively looking for <strong>Java Full Stack Developer</strong> and
+                        <strong>Software Engineer</strong> internship or entry-level opportunities.
+                        My inbox is always open for opportunities, collaborations, or tech chats.
                     </p>
 
-                    <p>
-                        I am currently focusing on Java, Data Structures &
-                        Algorithms and Full Stack Web Development. I like learning
-                        concepts by actually implementing them in projects.
-                    </p>
+                    <div class="contact-actions">
+                        <a href="mailto:ravirajspringdev@gmail.com" class="btn btn-primary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span>ravirajspringdev@gmail.com</span>
+                        </a>
 
-                    <p>
-                        Apart from coding, I also share my projects and learning
-                        progress on GitHub and LinkedIn.
-                    </p>
-                </div>
+                        <button type="button" class="btn btn-outline copy-email-btn" data-email="ravirajspringdev@gmail.com">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>Copy Address</span>
+                        </button>
+                    </div>
 
-                <div class="info-card">
-                    <p><strong>Education</strong></p>
-                    <p>B.Tech - Computer Science & Engineering</p>
-                    <p>CGPA: 7.36 || Till 5th Semester</p>
-                    <p>Expected Graduation: May 2027</p>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- Skills -->
-    <section id="skills" class="section light-section">
-        <div class="container">
-
-            <div class="section-title">
-                <span>02</span>
-                <h2>Skills</h2>
-            </div>
-
-            <div class="skills">
-
-                <div class="skill">
-                    <h3>Languages</h3>
-                    <p>Java, C, C++</p>
-                </div>
-
-                <div class="skill">
-                    <h3>Frontend</h3>
-                    <p>HTML, CSS, JavaScript, React.js</p>
-                </div>
-
-                <div class="skill">
-                    <h3>Backend</h3>
-                    <p>Node.js, Express.js, REST API</p>
-                </div>
-
-                <div class="skill">
-                    <h3>Database</h3>
-                    <p>MongoDB, MongoDB Atlas</p>
-                </div>
-
-                <div class="skill">
-                    <h3>Core Concepts</h3>
-                    <p>DSA, OOP, DBMS, OS, CN, System Design</p>
-                </div>
-
-                <div class="skill">
-                    <h3>Tools</h3>
-                    <p>Git, GitHub, VS Code</p>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- Projects -->
- <section id="projects" class="section">
-
-    <div class="container">
-
-        <div class="section-title">
-            <span>03</span>
-            <h2>Projects</h2>
-        </div>
-
-        <div class="projects">
-
-            <div class="project">
-                <p class="project-tech">React.js · Node.js · Express.js · MongoDB</p>
-                <h3>FinTrack</h3>
-                <p>
-                    A full-stack personal finance application for managing
-                    income, expenses, transactions and budgets.
-                </p>
-
-                <div class="project-buttons">
-                    <a href="https://github.com/raviraj785/FinTrack" target="_blank">GitHub ↗</a>
-                    <a href="https://fin-track-one-mu.vercel.app/" target="_blank">Live Demo ↗</a>
+                    <div class="contact-meta">
+                        <span>Bihar, India</span>
+                        <span aria-hidden="true">·</span>
+                        <a href="https://github.com/raviraj785" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <span aria-hidden="true">·</span>
+                        <a href="https://www.linkedin.com/in/raviraj-kumar-singh-4014a6281/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <span aria-hidden="true">·</span>
+                        <a href="https://leetcode.com/u/raviraj_rr7/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+                    </div>
                 </div>
             </div>
+        </section>
+    </main>
 
-
-            <div class="project">
-                <p class="project-tech">Java · OOP · ArrayList</p>
-                <h3>Hospital Management System</h3>
-                <p>
-                    Console based Java application for managing patients,
-                    doctors and appointments.
-                </p>
-
-                <div class="project-buttons">
-                    <a href="https://github.com/raviraj785/Hospital-Management-System-Java" target="_blank">
-                        GitHub ↗
-                    </a>
-                </div>
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© 2026 <strong>Raviraj Kumar Singh</strong>. Crafted with precision.</p>
+            <div class="footer-right">
+                <a href="Raviraj-Kumar-Singh-Resume.pdf" download>Resume PDF</a>
+                <a href="#home" id="backToTop">Back to top ↑</a>
             </div>
-
-
-            <div class="project">
-                <p class="project-tech">HTML · CSS · JavaScript</p>
-                <h3>E-Commerce Website</h3>
-                <p>
-                    Multi-page frontend website with product listing,
-                    structured layouts and responsive design.
-                </p>
-
-                <div class="project-buttons">
-                    <a href="https://github.com/raviraj785/e-commerce-website" target="_blank">GitHub ↗</a>
-                    <a href="https://raviraj785.github.io/e-commerce-website/#home" target="_blank">Live Demo ↗</a>
-                </div>
-            </div>
-
-
-            <div class="project">
-                <p class="project-tech">HTML · CSS · JavaScript</p>
-                <h3>Connect Four with AI</h3>
-                <p>
-                    Browser-based Connect Four game with an AI opponent,
-                    win detection and turn management.
-                </p>
-
-                <div class="project-buttons">
-                    <a href="https://github.com/raviraj785/connect-four-ai" target="_blank">GitHub ↗</a>
-                    <a href="https://raviraj785.github.io/connect-four-ai/" target="_blank">Live Demo ↗</a>
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-   <!-- Experience -->
-<section id="experience" class="section light-section">
-    <div class="container">
-
-        <div class="section-title">
-            <span>04</span>
-            <h2>Experience</h2>
-        </div>
-
-        <!-- InternPe -->
-        <div class="experience">
-
-            <p class="project-tech">4 WEEKS · REMOTE</p>
-
-            <h3>Web Development Intern - InternPe</h3>
-
-            <p>
-                Worked on frontend web development and built 4+ web
-                applications including functional games and productivity tools.
-            </p>
-
-            <ul>
-                <li>Worked with responsive design and JavaScript.</li>
-                <li>Improved project structuring through practical builds.</li>
-                <li>Documented and showcased project work professionally.</li>
-            </ul>
-
-        </div>
-
-
-        <!-- Edulogy -->
-        <div class="experience">
-
-            <p class="project-tech">AI & ML INTERNSHIP · REMOTE</p>
-
-            <h3>AI/ML Intern - Edulogy</h3>
-
-            <p>
-                Worked on beginner-level machine learning projects using Python
-                and explored data preprocessing, model training and prediction.
-            </p>
-
-            <ul>
-                <li>Worked with Python, Pandas, NumPy and Scikit-learn.</li>
-                <li>Learned basic data preprocessing and model evaluation.</li>
-                <li>Built simple machine learning projects during the internship.</li>
-            </ul>
-
-        </div>
-
-    </div>
-</section>
-
-
-
-
-
-    <!-- DSA -->
-    <section class="section">
-        <div class="container">
-
-            <div class="section-title">
-                <span>05</span>
-                <h2>My DSA Journey</h2>
-            </div>
-
-            <div class="journey">
-
-                <div>
-                    <h3>100+ LeetCode Problems</h3>
-                    <p>
-                        Currently practicing Arrays, Recursion, Sorting,
-                        Searching, Linked Lists ,  and other DSA concepts.
-                    </p>
-
-                    <a class="simple-link"
-                       href="https://leetcode.com/u/raviraj_rr7/"
-                       target="_blank">
-                        Visit LeetCode Profile →
-                    </a>
-                </div>
-
-                <div>
-                    <h3>Java DSA</h3>
-                    <p>
-                        My Java DSA practice and implementations are available
-                        on GitHub.
-                    </p>
-
-                    <a class="simple-link"
-                       href="https://github.com/raviraj785/Java-Dsa"
-                       target="_blank">
-                        Java DSA Repository →
-                    </a>
-
-                    <br><br>
-
-                    <a class="simple-link"
-                       href="https://github.com/raviraj785/LeetCode-Journey"
-                       target="_blank">
-                        LeetCode Journey Repository →
-                    </a>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- Contact -->
-    <section id="contact" class="contact">
-        <div class="container">
-
-            <p class="small-title">GET IN TOUCH</p>
-
-            <h2>Let's connect.</h2>
-
-            <p>
-                Feel free to reach out for opportunities, projects or just to
-                talk about coding.
-            </p>
-
-            <a class="email" href="mailto:ravirajspringdev@gmail.com">
-                ravirajspringdev@gmail.com
-            </a>
-
-            <div class="contact-links">
-                <a href="https://github.com/raviraj785" target="_blank">GitHub</a>
-                <a href="https://www.linkedin.com/in/raviraj-kumar-singh-4014a6281/" target="_blank">LinkedIn</a>
-                <a href="https://leetcode.com/u/raviraj_rr7/" target="_blank">LeetCode</a>
-            </div>
-
-        </div>
-    </section>
-
-
-    <footer>
-        <div class="container">
-            <p>© 2026 Raviraj Kumar Singh</p>
-            <p>Built by me with HTML & CSS</p>
         </div>
     </footer>
 
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard!</div>
 
     <script src="script.js"></script>
-
 </body>
 </html>
