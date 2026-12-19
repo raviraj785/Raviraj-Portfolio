@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 348 108" fill="none" stroke="#a8c8dc" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="hatch" width="3" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 4 3 0" stroke-width=".55"/>
+    </pattern>
+    <g id="book">
+      <path fill="#0b304b" d="M71 0H4Q-1 0-1 6.5T4 13h67v-2H11q-4.9-5 0-9h60z"/>
+      <path d="M69 2c-2 2-2 7 0 9H11c-3-3-3-6 0-9zM3 2q-4 5 0 9"/>
+      <path stroke-width=".5" d="M12 4h33m-36 2h52M14 8h18m26 1h9M49 4h17"/>
+    </g>
+  </defs>
+  <g opacity=".65" stroke-width=".85">
+    <path d="M0 93h338M21 96h34m119 1h116M75 95h37m-47 3h18m220-2h28"/>
+    <path stroke-width=".5" d="M39 100h28m40 0h93m61-1h16M8 90h15m209 11h19"/>
+  </g>
+  <g transform="translate(19 79)">
+    <use href="#book"/>
+    <use href="#book" transform="translate(78 -13) scale(-1 1)"/>
+    <use href="#book" transform="translate(3 -26) rotate(-3) scale(.94 1)"/>
+    <path fill="#0b304b" d="M22-23h7v13l-3.5-3.5L22-10z"/>
+  </g>
+  <g>
+    <rect x="113" y="13" width="139" height="74" rx="4" fill="#0b304b" stroke-width="1.35"/>
+    <path d="M118 18h129v63H118z"/>
+    <path fill="#0b304b" d="M99 86h167l-3 4c-2 2-5 3-10 3H112c-5 0-8-1-10-3z"/>
+    <path fill="url(#hatch)" d="M102 89h161l-4 3H107z" stroke-width=".5"/>
+    <path d="M167 86l2 3h27l2-3"/>
+    <path stroke-width=".7" opacity=".7" d="M122 29l7-7m-7 13 13-13m105 52 3-3m-8 3 8-8"/>
+    <path stroke-width="2.2" d="m171 39-13 11 13 10m22-21 13 11-13 10m-6-28-10 35"/>
+  </g>
+  <g>
+    <path d="M308 57c19-7 20 20 0 22m1-17c12-6 11 11-1 12" stroke-width="1.5"/>
+    <path fill="#0b304b" stroke-width="1.25" d="M274 53q18 3 36 0l-2.5 29c-1 9-30 9-31 0z"/>
+    <ellipse cx="292" cy="53" rx="18" ry="2.1" fill="#0b304b"/>
+    <path fill="url(#hatch)" stroke="none" d="m306 55 3-1-2.5 29c-2 6-26 7-29 0 18 3 24 0 25-8z"/>
+    <path d="M278 59l1 16m2-17 .5 6M270 88h45l-6 4h-33zM284 45c-9-11 10-14 1-25m8 26c-12-15 13-20 1-35m7 34c-8-10 9-14 3-23" stroke-width="1"/>
+  </g>
+</svg>
